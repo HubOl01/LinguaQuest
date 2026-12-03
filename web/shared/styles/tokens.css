@@ -1,0 +1,18 @@
+:root {
+  --bg-deep: #061a12;
+  --bg: #0a231a;
+  --surface: #113325;
+  --surface-2: #1a4733;
+  --line: #2c5e45;
+  --brand: #35c77f;
+  --brand-deep: #2aa066;
+  --mint: #8fe6b0;
+  --amber: #ffb020;
+  --berry: #f45b9c;
+  --stream: #56ccf2;
+  --rowan: #ff5d5d;
+  --text: #eaf6ee;
+  --muted: #9dbfaa;
+  --paper: #f2eddf;
+  --paper-ink: #1e2b24;
+}

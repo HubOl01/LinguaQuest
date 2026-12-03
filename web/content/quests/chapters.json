@@ -1,0 +1,310 @@
+{
+  "elderwood-awakening": [
+    {
+      "title": "The First Light",
+      "opening": "You wake up under an old oak. A light moves across your map.",
+      "speaker": "Pix",
+      "line": "Where shall we go before the light fades?",
+      "paths": [
+        {
+          "id": "oak",
+          "label": "Show me the old oak.",
+          "reply": "Put your hand here. Can you feel it?",
+          "ending": "Under the bark, a tiny heart beats against your hand.",
+          "continuation": "The beat in your hand grows faster as the fox comes near."
+        },
+        {
+          "id": "river",
+          "label": "Take me to the river.",
+          "reply": "Look down. That light is under the water.",
+          "ending": "A silver fish rises to the surface with a key in its mouth.",
+          "continuation": "The fox can smell the river on your silver key."
+        }
+      ]
+    },
+    {
+      "title": "The Map",
+      "opening": "A fox waits on the path. She can see the river from here.",
+      "speaker": "Fenny",
+      "line": "Which path shall we take?",
+      "paths": [
+        {
+          "id": "map",
+          "label": "Let us mark the path on my map.",
+          "reply": "Here. This mark means the bridge is safe.",
+          "ending": "Fenny draws a bridge where the paper was blank.",
+          "continuation": "You find the three lights exactly where Fenny drew the bridge."
+        },
+        {
+          "id": "fox",
+          "label": "I will follow your tracks.",
+          "reply": "Then step where I step. The ground here is soft.",
+          "ending": "Two sets of tracks lead out of the fog together.",
+          "continuation": "Three lights shine in the last print that Fenny left."
+        }
+      ]
+    },
+    {
+      "title": "Three Lights",
+      "opening": "Three lights shine in the dark. Pix stops at the gate.",
+      "speaker": "Pix",
+      "line": "The gate has three lights but no handle. What shall we do?",
+      "paths": [
+        {
+          "id": "knock",
+          "label": "Let me knock.",
+          "reply": "Listen. Something is waking up inside the oak.",
+          "ending": "The gate opens from within. An old owl welcomes you home."
+        },
+        {
+          "id": "sing",
+          "label": "Sing with me, Pix.",
+          "reply": "I know a song as old as this gate.",
+          "ending": "One by one the lights join your song. The gate turns into a path of stars."
+        }
+      ]
+    }
+  ],
+  "oak-market": [
+    {
+      "title": "The Market",
+      "opening": "The market is busy. Mabel has red apples for sale.",
+      "speaker": "Mabel",
+      "line": "My stall has room for one more pair of hands.",
+      "paths": [
+        {
+          "id": "apples",
+          "label": "I can carry the apples.",
+          "reply": "Take this basket. Keep the smallest apple.",
+          "ending": "Under the last apple you find a copper coin.",
+          "continuation": "Your copper coin shines in the lantern light."
+        },
+        {
+          "id": "oven",
+          "label": "I can help at the oven.",
+          "reply": "Then listen for the bell. The pies are almost ready.",
+          "ending": "Mabel gives you the first pie, still warm in its paper.",
+          "continuation": "The lantern seller smells the pie and puts down his tools."
+        }
+      ]
+    },
+    {
+      "title": "The Lantern",
+      "opening": "A lantern hangs above the stall. Another one is on the ground.",
+      "speaker": "Mabel",
+      "line": "Two lanterns left. What do you need light for?",
+      "paths": [
+        {
+          "id": "road",
+          "label": "I need to see the road.",
+          "reply": "Take the blue one. Fog cannot hide a bridge from it.",
+          "ending": "A blue line appears on the road to the river.",
+          "continuation": "Blue light falls on the last pie in the stall."
+        },
+        {
+          "id": "home",
+          "label": "I want someone to find me.",
+          "reply": "Take the red one. My sister knows that light.",
+          "ending": "Across the market a baker waves at your red lantern.",
+          "continuation": "The baker waves you over before you can ask about the pie."
+        }
+      ]
+    },
+    {
+      "title": "The Last Pie",
+      "opening": "You smell a pie in the oven. The river is still far away.",
+      "speaker": "Mabel",
+      "line": "There is one pie left. Who shall have it?",
+      "paths": [
+        {
+          "id": "share",
+          "label": "Let us share it here.",
+          "reply": "Sit by the oven. I have two plates.",
+          "ending": "You stay until the fire is low. Mabel tells you her real name."
+        },
+        {
+          "id": "deliver",
+          "label": "I can take it to the guard.",
+          "reply": "Tell him his sister remembered.",
+          "ending": "At the gate the guard opens the paper and smiles for the first time today."
+        }
+      ]
+    }
+  ],
+  "griffin-inn": [
+    {
+      "title": "The Inn",
+      "opening": "Across the river you see a warm light. An owl opens the door.",
+      "speaker": "Orion",
+      "line": "Where would you like to sleep?",
+      "paths": [
+        {
+          "id": "loft",
+          "label": "Is there a room above the stable?",
+          "reply": "Yes. Leave the window open for the owl.",
+          "ending": "At midnight a white wing brushes your hand.",
+          "continuation": "A white feather slips from your coat as you sit down to dinner."
+        },
+        {
+          "id": "hearth",
+          "label": "May I stay by the fire?",
+          "reply": "Of course. Help me keep it warm.",
+          "ending": "All night you feed the fire while Orion tells stories.",
+          "continuation": "Orion sets a bowl by the fire where you sat all night."
+        }
+      ]
+    },
+    {
+      "title": "Dinner",
+      "opening": "The fire is warm. Orion brings a bowl to your table.",
+      "speaker": "Orion",
+      "line": "I have soup on the fire and bread in the oven.",
+      "paths": [
+        {
+          "id": "soup",
+          "label": "May I taste the soup?",
+          "reply": "Here. The green leaves come from the river.",
+          "ending": "In the steam you smell the wild mint of the riverbank.",
+          "continuation": "A leaf of wild mint marks the river on the map."
+        },
+        {
+          "id": "bread",
+          "label": "Let us bake the bread together.",
+          "reply": "Roll up your sleeves. This loaf is for the bridge keeper.",
+          "ending": "You wrap the warm loaf in a clean cloth.",
+          "continuation": "Orion draws a bridge beside the loaf you baked."
+        }
+      ]
+    },
+    {
+      "title": "The Bridge",
+      "opening": "Orion opens a map. His wing rests on the bridge.",
+      "speaker": "Orion",
+      "line": "The bridge is gone. How shall we cross?",
+      "paths": [
+        {
+          "id": "boat",
+          "label": "Let us borrow a boat.",
+          "reply": "Take mine. Leave it by the city gate.",
+          "ending": "You drift under the empty arches with Orion at the oars."
+        },
+        {
+          "id": "repair",
+          "label": "Can we mend the bridge?",
+          "reply": "Together we can. Hold this board still.",
+          "ending": "By sunset you cross on foot. A line of travelers follows you."
+        }
+      ]
+    }
+  ],
+  "city-beyond-mist": [
+    {
+      "title": "The Gate",
+      "opening": "At the gate a guard asks for your papers. The city waits beyond the fog.",
+      "speaker": "Garm",
+      "line": "What brings you to the city?",
+      "paths": [
+        {
+          "id": "work",
+          "label": "I am looking for work.",
+          "reply": "The bakery needs another pair of hands.",
+          "ending": "The guard gives you a note with a dusting of flour.",
+          "continuation": "The baker reads the note and opens the upstairs door."
+        },
+        {
+          "id": "family",
+          "label": "I am looking for my sister.",
+          "reply": "Tell me her name. I keep a book of every visitor.",
+          "ending": "You find her name and an address above the bakery.",
+          "continuation": "The name on the upstairs door is the one you have been looking for."
+        }
+      ]
+    },
+    {
+      "title": "A Room",
+      "opening": "Above the bakery a small window is open. You need a room.",
+      "speaker": "Garm",
+      "line": "There are two keys. Which room would you like?",
+      "paths": [
+        {
+          "id": "window",
+          "label": "The room by the window, please.",
+          "reply": "You can see the whole city from there.",
+          "ending": "As the fog lifts, you draw your first map of the rooftops."
+        },
+        {
+          "id": "kitchen",
+          "label": "The room beside the kitchen, please.",
+          "reply": "Then breakfast is your alarm clock.",
+          "ending": "At dawn you wake to warm bread and a place at the table."
+        }
+      ]
+    }
+  ],
+  "inventors-tower": [
+    {
+      "title": "The Clock",
+      "opening": "A clock ticks in the tower. Ticker looks up from his work.",
+      "speaker": "Ticker",
+      "line": "What should this clock do when the hour strikes?",
+      "paths": [
+        {
+          "id": "bell",
+          "label": "Let it ring for the whole city.",
+          "reply": "Then we need a bell the size of a boat.",
+          "ending": "Your first bell sends a flock of birds into the sky.",
+          "continuation": "The bell is ready, but the wheel below it is silent."
+        },
+        {
+          "id": "bird",
+          "label": "Let a little bird come out.",
+          "reply": "Make its wings light. I will build the door.",
+          "ending": "A copper bird spreads its wings over the workshop.",
+          "continuation": "The copper bird waits behind a door that will not open."
+        }
+      ]
+    },
+    {
+      "title": "The Gear",
+      "opening": "The clock is silent. One gear is gone.",
+      "speaker": "Ticker",
+      "line": "One gear is missing. What shall we do?",
+      "paths": [
+        {
+          "id": "carve",
+          "label": "We can carve one from the old oak.",
+          "reply": "Feel the wood. Cut along these lines.",
+          "ending": "The wooden gear turns. The tower ticks as softly as rain."
+        },
+        {
+          "id": "borrow",
+          "label": "Use the gear from my clock.",
+          "reply": "Then your little clock will keep time for everyone.",
+          "ending": "Your own clock falls silent. Above you the whole tower begins to sing."
+        }
+      ]
+    }
+  ],
+  "moonlake-duel": [
+    {
+      "title": "The Shadow",
+      "opening": "The lake is still. A shadow moves on the water.",
+      "speaker": "Fenny",
+      "line": "Your shadow has stepped out of the lake. Will you face it?",
+      "paths": [
+        {
+          "id": "duel",
+          "label": "I will race my shadow.",
+          "reply": "Then run to the old oak before the moon goes down.",
+          "ending": "At the oak your shadow catches up. For one breath you have two hearts."
+        },
+        {
+          "id": "listen",
+          "label": "I want to hear its story.",
+          "reply": "Sit still. A shadow only speaks when the water is quiet.",
+          "ending": "The shadow whispers your name and steps back into the lake. This time it waves."
+        }
+      ]
+    }
+  ]
+}
