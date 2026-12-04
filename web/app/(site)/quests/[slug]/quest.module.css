@@ -1,0 +1,51 @@
+.page { padding: 1.25rem 0 3.5rem; }
+.back { display: inline-block; margin-bottom: .85rem; color: var(--mint); text-decoration: underline; text-underline-offset: .2em; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  background-color: #15372c;
+  background-size: cover;
+  background-position: center 45%;
+  color: #fffbed;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #071c16f2, #0a211bd9 34%, #102b2140 78%);
+}
+.intro { max-width: 39rem; padding: clamp(1.5rem,4vw,3.5rem); }
+.level,.caption small { font-size: .85rem; font-weight: 650; letter-spacing: .04em; }
+.level { color: #fad998; }
+.intro h1 { margin: .65rem 0 1rem; font: 500 clamp(2.5rem,5vw,4.5rem)/1 Georgia,serif; letter-spacing: -.045em; }
+.intro a { margin-top: 1.35rem; }
+.page section { margin-top: 2rem; }
+.page h2 { font: 500 clamp(1.7rem,3vw,2.5rem)/1.15 Georgia,serif; margin-bottom: 1rem; }
+.chapters { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,18rem),1fr)); gap: 1rem; }
+.chapters a { display: block; overflow: hidden; height: 100%; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.chapters a:hover { border-color: var(--mint); }
+.cover { aspect-ratio: 2.8; background-size: cover; background-position: center; }
+.caption { padding: 1rem 1.2rem 1.3rem; }
+.caption small { color: var(--mint); }
+.caption h3,.words dt { font: 500 1.55rem/1.2 Georgia,serif; }
+.caption h3 { margin: .3rem 0; }
+.caption p,.words dd { color: var(--muted); }
+.words { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.words dl { display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; }
+.words dl div { border-inline-start: 2px solid var(--line); padding-left: 1rem; }
+@media(max-width:42rem) {
+  .hero { padding-top: 7rem; }
+  .hero::before { background: linear-gradient(0deg,#081c17fa 10%,#081c17da 55%,transparent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chapters a { transition: translate .2s, border-color .2s; }
+  .cover { transition: transform .45s ease-out; }
+  @media (hover: hover) {
+    .chapters a:hover { translate: 0 -.2rem; }
+    .chapters a:hover .cover { transform: scale(1.025); }
+  }
+}

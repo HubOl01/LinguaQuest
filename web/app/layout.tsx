@@ -9,7 +9,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ru">
+    <html lang="ru" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try { const theme = localStorage.getItem("lq:theme"); if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme; } catch {}` }} />
+      </head>
       {/* Browser tools can add inline styles to body before hydration. */}
       <body suppressHydrationWarning>
         <a className="skip-link" href="#main">К содержанию</a>

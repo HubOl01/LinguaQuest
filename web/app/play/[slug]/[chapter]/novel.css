@@ -27,3 +27,50 @@
 .word-dialog strong { font: 700 1.35rem Georgia,serif; }
 .lookup-close { float: right; padding: 0 .4rem; font-size: 1.35rem; }
 .ipa { color: #50665c; margin: .2rem 0; }
+
+.scene-art { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.scene-frame { position: absolute; inset: 0; background-size: cover; background-position: center 42%; opacity: 0; }
+.scene-frame[data-active=true] { opacity: 1; }
+.scene-motes { display: none; }
+.chapter-seal { display: inline-flex; align-items: center; gap: .6rem; color: #f5d69d; }
+.chapter-seal span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid #ad945e; border-radius: 50%; }
+.scene-line { display: block; }
+.script-card { position: relative; overflow: hidden; }
+.script-card::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 2px;
+  background: linear-gradient(90deg,#ae8952,#ffe3a5);
+  transform-origin: left; transform: scaleX(var(--scene-progress));
+}
+.novel[data-scene=opening] { --scene-progress: .25; }
+.novel[data-scene=choice] { --scene-progress: .5; }
+.novel[data-scene=reply] { --scene-progress: .75; }
+.novel[data-scene=ending] { --scene-progress: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-frame { transition: opacity .55s ease; }
+  .scene-frame[data-active=true] { animation: scene-pan 9s ease-out both; }
+  .novel-head, .novel-script { animation: story-arrive .5s ease-out; }
+  .scene-line { animation: story-arrive .3s ease-out; }
+  .script-card::before { transition: transform .55s ease; }
+  .responses > * { animation: choice-arrive .32s ease-out backwards; }
+  .responses > :nth-child(2) { animation-delay: .07s; }
+  .choose, .novel-controls .next { transition: background .18s, border-color .18s, transform .18s; }
+  .choose:hover span:last-child { transform: translateX(.2rem); }
+  .choose span:last-child { transition: transform .18s ease; }
+  .novel-controls .next:active, .choose:active { transform: scale(.985); }
+  .word-dialog[open] > div { animation: story-arrive .18s ease-out; }
+  .chapter-seal { animation: story-arrive .4s ease-out; }
+  .chapter-seal span { animation: seal-arrive .7s ease-out; }
+  .scene-motes { display: block; position: absolute; inset: 0; color: #ffdf90; }
+  .novel[data-quest=moonlake-duel] .scene-motes, .novel[data-quest=city-beyond-mist] .scene-motes { color: #bedef3; }
+  .scene-motes i { position: absolute; left: 16%; top: 42%; width: 3px; height: 3px; background: currentColor; border-radius: 50%; box-shadow: 0 0 9px 2px currentColor; opacity: 0; animation: mote-drift 6s ease-in-out 2; }
+  .scene-motes i:nth-child(2) { left: 32%; top: 36%; animation-delay: -.8s; }
+  .scene-motes i:nth-child(3) { left: 56%; top: 26%; animation-delay: -3s; }
+  .scene-motes i:nth-child(4) { left: 68%; top: 48%; animation-delay: -2s; }
+  .scene-motes i:nth-child(5) { left: 83%; top: 37%; animation-delay: -4s; }
+}
+@keyframes scene-pan { from { transform: scale(1.035); } to { transform: scale(1); } }
+@keyframes story-arrive { from { opacity: .35; translate: 0 .45rem; } }
+@keyframes choice-arrive { from { opacity: .3; translate: -.6rem 0; } }
+@keyframes seal-arrive { from { transform: rotate(-35deg) scale(.65); } 65% { transform: rotate(6deg) scale(1.1); } }
+@keyframes mote-drift { 0% { opacity: 0; } 45% { opacity: .75; } 100% { opacity: 0; translate: 1.4rem -3rem; } }

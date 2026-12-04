@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { HeaderActions } from "./header-actions";
+
 export function SiteHeader() {
   return (
     <header className="site-header">
@@ -10,8 +12,8 @@ export function SiteHeader() {
           <Link href="/dictionary">Словарь</Link>
           <Link href="/leagues">Лига</Link>
           <Link href="/duel">Дуэль</Link>
-          <Link href="/profile">Профиль</Link>
         </nav>
+        <HeaderActions />
       </div>
     </header>
   );

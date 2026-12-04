@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { preload } from "react-dom";
 import { WordReader, WordText } from "@/shared/ui/word-text";
 import type { Chapter, StoryPath } from "@/data/chapters";
 import { saveTraveler, useTraveler } from "@/stores/traveler";
@@ -22,13 +21,13 @@ export function Player({ story, slug, number, total, previousPaths }: {
   const sceneRoot = `/scenes/${slug}`;
   const replyImage = `${sceneRoot}/chapter-${number}.webp`;
   let backdrop = `${sceneRoot}.webp`;
-  if (scene.kind === "choice") preload(replyImage, { as: "image" });
-  if (scene.kind === "reply") {
-    backdrop = replyImage;
-    preload(`${sceneRoot}/${scene.path.id}.webp`, { as: "image" });
-  }
+  if (scene.kind === "reply") backdrop = replyImage;
   if (scene.kind === "ending") backdrop = `${sceneRoot}/${scene.path.id}.webp`;
   if (scene.kind === "opening" && continuation) backdrop = `${sceneRoot}/${previousId}.webp`;
+  const backgrounds = new Set([
+    `${sceneRoot}.webp`, replyImage, ...story.paths.map(path => `${sceneRoot}/${path.id}.webp`),
+    ...(continuation ? [`${sceneRoot}/${previousId}.webp`] : []),
+  ]);
 
   const lines = {
     opening: [continuation, story.opening].filter(Boolean).join(" "),
@@ -53,7 +52,12 @@ export function Player({ story, slug, number, total, previousPaths }: {
   }
 
   return <WordReader>
-    <article className="novel" style={{ backgroundImage: `url(${backdrop})` }}>
+    <article className="novel" data-scene={scene.kind} data-quest={slug}>
+      <div className="scene-art" aria-hidden="true">
+        {Array.from(backgrounds, src => <div key={src} className="scene-frame"
+          data-active={src === backdrop} style={{ backgroundImage: `url(${src})` }} />)}
+        <div className="scene-motes"><i /><i /><i /><i /><i /></div>
+      </div>
       <header className="novel-head">
         <Link href={`/quests/${slug}`}>← К квесту</Link>
         <span>Глава {number} / {total}</span>
@@ -62,7 +66,7 @@ export function Player({ story, slug, number, total, previousPaths }: {
         <h1><WordText text={story.title} /></h1>
         <div className="script-card">
           <p className="voice">{scene.kind === "choice" || scene.kind === "reply" ? <WordText text={story.speaker} /> : "Рассказчик"}</p>
-          <p className="line" aria-live="polite"><WordText text={lines[scene.kind]} /></p>
+          <p className="line" aria-live="polite"><span key={scene.kind} className="scene-line"><WordText text={lines[scene.kind]} /></span></p>
           {scene.kind === "choice" && <>
             <div className="responses">
               {story.paths.map(path => translateChoices
@@ -75,7 +79,7 @@ export function Player({ story, slug, number, total, previousPaths }: {
               {translateChoices ? "Вернуться к выбору реплики" : "Перевести слова в репликах"}
             </button>
           </>}
-          {scene.kind === "ending" && <p role="status">{saved ? "Глава пройдена" : "Глава пройдена. Сохранить результат не удалось."}</p>}
+          {scene.kind === "ending" && <p className="chapter-seal" role="status"><span aria-hidden="true">✦</span>{saved ? "Глава пройдена" : "Глава пройдена. Сохранить результат не удалось."}</p>}
           <footer className="novel-controls">
             {scene.kind !== "opening" && <button onClick={back}>← Назад</button>}
             {scene.kind === "opening" && <>

@@ -202,3 +202,60 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   margin: -1.25rem -1.25rem 1rem;
   border-radius: 19px 19px 0 0;
 }
+
+html:has(.site-header) {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f1e8, #0a231a);
+  --bg-deep: light-dark(#eaece1, #061a12);
+  --surface: light-dark(#fafbf3, #113325);
+  --surface-2: light-dark(#d9e6da, #1a4733);
+  --line: light-dark(#bacabd, #2c5e45);
+  --mint: light-dark(#21523e, #8fe6b0);
+  --text: light-dark(#19352a, #eaf6ee);
+  --muted: light-dark(#455f51, #adcaba);
+}
+html[data-theme=dark]:has(.site-header) { color-scheme: dark; }
+html[data-theme=light]:has(.site-header) { color-scheme: light; }
+.site-header { background: color-mix(in srgb, var(--surface) 78%, transparent); }
+.header-actions { display: flex; align-items: center; gap: .6rem; }
+.header-inner nav { margin-inline-start: auto; }
+.avatar-link, .theme-switch {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.avatar-link img { width: 100%; height: 100%; border-radius: inherit; }
+.theme-switch { font-size: 1.4rem; }
+.to-light { display: none; }
+@media(prefers-color-scheme: dark) {
+  html:not([data-theme]) .to-dark { display: none; }
+  html:not([data-theme]) .to-light { display: inline; }
+}
+html[data-theme=dark] .to-dark { display: none; }
+html[data-theme=dark] .to-light { display: inline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  main.shell > section, main.shell > article { animation: site-arrive .42s ease-out; }
+  .header-inner nav a { position: relative; }
+  .header-inner nav a::after {
+    content: ""; position: absolute; inset: auto 0 -.15em; height: 1px;
+    background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .18s;
+  }
+  .header-inner nav a:hover { text-decoration: none; }
+  .header-inner nav a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+  .quest-grid > li { animation: site-arrive .4s ease-out backwards; }
+  .quest-grid > li:nth-child(3n+2) { animation-delay: .05s; }
+  .quest-grid > li:nth-child(3n) { animation-delay: .1s; }
+  .quest-card, .button, .avatar-link, .theme-switch { transition: transform .18s, border-color .18s, background-color .18s; }
+  .theme-switch svg { animation: theme-turn .3s ease-out; }
+  @media (hover: hover) {
+    .quest-card:hover, .button:hover, .avatar-link:hover { transform: translateY(-3px); }
+  }
+  .button:active, .theme-switch:active { transform: scale(.96); }
+}
+@keyframes site-arrive { from { opacity: .5; translate: 0 .6rem; } }
+@keyframes theme-turn { from { opacity: .4; transform: rotate(-25deg) scale(.8); } }

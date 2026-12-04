@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 const key = "lq:traveler:v1";
-export const avatars = { Следопыт: "🧝", Лиса: "🦊", Филин: "🦉", Енот: "🦝" };
+export const avatars = { Следопыт: "/portraits/ranger.webp", Лиса: "/portraits/fox.webp", Филин: "/portraits/owl.webp", Енот: "/portraits/raccoon.webp" };
 type Traveler = { name: string; avatar: keyof typeof avatars; completed: string[]; choices: Record<string, string> };
 const initial: Traveler = { name: "Странник", avatar: "Следопыт", completed: [], choices: {} };
 

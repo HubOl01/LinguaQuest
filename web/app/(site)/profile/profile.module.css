@@ -1,0 +1,26 @@
+.identity {
+  display: flex;
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 2rem);
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: 1.35rem;
+  color: #fff9e9;
+  background: linear-gradient(100deg,#0c2019e6,#0e261993),url(/scenes/elderwood-awakening.webp) center 45% / cover;
+}
+.identity img { width: clamp(3.5rem,9vw,6rem); height: auto; border: 2px solid #dbcaa2; border-radius: 50%; }
+.identity div { min-width: 0; }
+.identity h2 { font: 500 clamp(1.65rem,4vw,3rem)/1.15 Georgia,serif; overflow-wrap: anywhere; }
+.identity p { color: #e4ddc8; }
+.identity strong { margin-left: auto; white-space: nowrap; color: #ffe0a0; }
+.editor { margin-top: 1rem; display: grid; gap: 1rem; justify-items: start; padding: clamp(1rem,3vw,2rem); background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; }
+.editor fieldset { min-width: 0; }
+.name { display: grid; gap: .45rem; width: min(100%,24rem); }
+.name input { border: 1px solid var(--line); background: var(--bg); padding: .65rem .85rem; border-radius: .6rem; }
+.options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.options label { position: relative; display: grid; justify-items: center; gap: .4rem; padding: .6rem; border-radius: .85rem; border: 1px solid var(--line); cursor: pointer; }
+.options img { border-radius: 50%; }
+.options input { position: absolute; opacity: 0; }
+.options label:has(:checked) { border-color: var(--mint); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--mint); }
+.options label:focus-within { outline: 2px solid var(--amber); outline-offset: 2px; }
+.editor p:empty { display: none; }
