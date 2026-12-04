@@ -11,6 +11,7 @@ export function SiteHeader() {
           <Link href="/quests">Квесты</Link>
           <Link href="/dictionary">Словарь</Link>
           <Link href="/duel">Дуэль</Link>
+          <Link href="/chats">Чаты</Link>
         </nav>
         <HeaderActions />
       </div>

@@ -1,0 +1,106 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(13rem, 26%) minmax(0, 1fr);
+  margin-top: 1.4rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+.contacts { padding: 1rem; border-inline-end: 1px solid var(--line); }
+.contacts h2 { margin: .3rem .6rem 1rem; font-weight: 700; }
+.contacts button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .85rem .6rem;
+  text-align: start;
+  border-radius: .85rem;
+  cursor: pointer;
+}
+.contacts button[aria-pressed=true] { background: var(--surface-2); }
+.contacts button:hover { box-shadow: inset 0 0 0 1px var(--line); }
+.contacts span { min-width: 0; }
+.contacts small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.panel img { flex: none; border-radius: 50%; }
+.thread { min-width: 0; }
+.banner {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  min-height: 6.5rem;
+  padding: 1.2rem clamp(1rem, 3vw, 2rem);
+  background-size: cover;
+  background-position: center 44%;
+  color: #fff;
+}
+.banner h2 { font-size: 1.4rem; font-weight: 700; }
+.banner p { color: #d5e8dc; font-size: .9rem; }
+.history {
+  height: clamp(18rem, 37vh, 24rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--bg) 76%, var(--surface));
+}
+.history li {
+  flex: none;
+  max-width: min(80%, 31rem);
+  padding: .65rem 1rem .4rem;
+  overflow-wrap: anywhere;
+}
+.incoming {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem 1rem 1rem .2rem;
+}
+.outgoing {
+  align-self: flex-end;
+  background: var(--surface-2);
+  border-radius: 1rem 1rem .2rem 1rem;
+}
+.history time { display: block; text-align: right; font-size: .7rem; color: var(--muted); }
+.composer {
+  display: flex;
+  gap: .75rem;
+  padding: .85rem 1rem;
+  border-top: 1px solid var(--line);
+}
+.composer input {
+  min-width: 0;
+  flex: 1;
+  padding: .5rem .9rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+}
+.composer button {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: .85rem;
+  background: var(--mint);
+  color: var(--bg);
+  cursor: pointer;
+}
+.composer button:disabled { opacity: .7; cursor: default; }
+.visuallyHidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 42rem) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .contacts { display: flex; gap: .35rem; padding: .5rem; border: 0; }
+  .contacts h2, .contacts small { display: none; }
+  .contacts button { flex: 1; width: auto; padding: .5rem; font-size: .85rem; }
+  .contacts img { width: 2rem; }
+  .history li { max-width: 90%; }
+}
