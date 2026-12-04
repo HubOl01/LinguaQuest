@@ -95,3 +95,17 @@
 @media (max-width: 44rem) {
   .rank { width: 100%; }
 }
+
+.profileHeading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.editButton {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--mint);
+  cursor: pointer;
+}
+.editButton:hover, .editButton[aria-expanded="true"] { background: var(--surface-2); border-color: var(--mint); }
