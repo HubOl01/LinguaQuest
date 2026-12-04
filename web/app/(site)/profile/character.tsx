@@ -4,18 +4,33 @@ import Image from "next/image";
 import styles from "./profile.module.css";
 import Link from "next/link";
 import { useState } from "react";
+import { chapterXP, progression } from "@/data/progression";
 import { quests } from "@/data/quests";
 import { avatars, saveTraveler, useTraveler } from "@/stores/traveler";
+import { CampaignProgress } from "./campaign-progress";
 
 export function Character() {
   const traveler = useTraveler();
+  const { xp, level, rank, next, achievements } = progression(traveler.completed);
   const [status, setStatus] = useState("");
   return <>
     <div className={styles.identity}>
       <Image src={avatars[traveler.avatar]} alt={traveler.avatar} width={96} height={96} />
       <div><p>{traveler.avatar}</p><h2>{traveler.name}</h2></div>
-      <strong>{traveler.completed.length * 25} XP</strong>
+      <div className={styles.rank}>
+        <strong>Уровень {level} · {rank.title}</strong>
+        <div className={styles.xpTrack} aria-hidden="true"><i style={{ width: next
+          ? `${100 * (xp / chapterXP - rank.chapters) / (next.chapters - rank.chapters)}%` : "100%" }} /></div>
+        <small>{xp} XP · {next ? `ещё ${next.chapters * chapterXP - xp} XP до звания «${next.title}»` : "Высший уровень"}</small>
+      </div>
     </div>
+    <section className={styles.trophies} aria-labelledby="achievements-title">
+      <h2 id="achievements-title">Достижения <small>{achievements.filter(a => a.unlocked).length} / {achievements.length}</small></h2>
+      <ul>{achievements.map(a => <li key={a.title} data-unlocked={a.unlocked}>
+        <span className={styles.medal} aria-hidden="true">{a.mark}</span>
+        <div><h3>{a.title}</h3><p>{a.goal}</p><small>{a.unlocked ? "✓ Получено" : `${a.value} из ${a.target}`}</small></div>
+      </li>)}</ul>
+    </section>
     <form className={styles.editor} onSubmit={event => {
       event.preventDefault();
       const fields = new FormData(event.currentTarget);
@@ -40,6 +55,7 @@ export function Character() {
       <button className="button button-amber">Сохранить профиль</button>
       <p aria-live="polite">{status}</p>
     </form>
+    <CampaignProgress />
     <h2 className="trail-title">Мои квесты</h2>
     <ul className="quest-grid">{quests.map(quest => {
       const ids = Array.from({length: quest.chapters}, (_, i) => i + 1);

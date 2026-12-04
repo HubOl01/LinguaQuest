@@ -1,0 +1,27 @@
+.hero {
+  min-height: min(41rem, 80svh);
+  display: grid;
+  align-items: end;
+  margin: 1rem 0 2.5rem;
+  padding: clamp(1rem, 4vw, 3rem);
+  border-radius: 1.5rem;
+  background: linear-gradient(90deg, #0b171bcc, #0b171b00 95%), #17282c url("/scenes/moonlake-duel.webp") center / cover;
+  color: #f6f2e5;
+}
+
+.intro {
+  width: min(100%, 37rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid #e4c18855;
+  border-radius: 1rem;
+  background: #0b171be8;
+}
+
+.intro h1 {
+  margin: .55rem 0 1rem;
+  font: 500 clamp(2.4rem, 6vw, 4.75rem)/.98 Georgia, serif;
+}
+
+.intro > p + p { margin-top: .8rem; }
+.meta, .actions small { color: #e4c188; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.25rem; }

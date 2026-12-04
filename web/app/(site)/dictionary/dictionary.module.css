@@ -1,0 +1,120 @@
+.overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-block: 1rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: .75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.card header, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1rem;
+}
+
+.card header { justify-content: space-between; }
+.card h2 { font: 600 1.5rem Georgia, serif; }
+.card header span { color: var(--muted); font-size: .85rem; }
+.card details { border-top: 1px solid var(--line); padding-top: .65rem; }
+.card summary { cursor: pointer; font-weight: 650; }
+.card details p, .actions { margin-top: .65rem; }
+
+.practice {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.practice h2, .savedHeading {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.savedHeading { margin-top: 2rem; }
+
+.modes, .options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem;
+}
+
+.mode {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: .5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+}
+
+.mode p, .progress, .prompt > p[lang] { color: var(--muted); }
+.mode button:disabled { opacity: .65; cursor: default; filter: none; }
+
+.practiceHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem 1rem;
+}
+
+.progress {
+  margin-inline-start: .5rem;
+  font-size: .9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.prompt {
+  display: grid;
+  gap: .75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+
+.prompt h3 { font: 600 clamp(1.75rem, 4vw, 2.5rem) / 1.15 Georgia, serif; }
+.prompt > button { justify-self: start; }
+.translation { font-weight: 700; }
+
+.options button {
+  border: 1px solid var(--line);
+  text-align: start;
+}
+
+.options button[aria-disabled=true] { cursor: default; filter: none; }
+.options button[data-answer=correct] {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.options button[data-answer=incorrect] {
+  border-color: light-dark(#a13030, #ffaaaa);
+  color: light-dark(#a13030, #ffaaaa);
+}

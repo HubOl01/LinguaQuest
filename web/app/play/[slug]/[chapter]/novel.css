@@ -21,11 +21,15 @@
 .lookup-mode { color: #d7d6be; font-size: .9rem; padding: .4rem 0; text-decoration: underline; text-underline-offset: .2em; }
 .novel-controls { margin-top: 1rem; }
 .novel-controls .next { margin-left: auto; background: #e4c188; color: #192120; }
-.word-dialog { position: fixed; inset: auto; margin: 0; padding: 0; width: min(280px,calc(100vw - 24px)); max-height: 155px; overflow: auto; border-radius: .65rem; border: 1px solid #c3ad83; background: #f2eddf; color: #1e2b24; box-shadow: 0 8px 32px #08141066; }
+.word-dialog { position: fixed; inset: auto; margin: 0; padding: 0; width: min(280px,calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; border-radius: .65rem; border: 1px solid #c3ad83; background: #f2eddf; color: #1e2b24; box-shadow: 0 8px 32px #08141066; }
 .word-dialog::backdrop { background: #05111036; }
 .word-dialog > div { padding: .9rem 1.1rem; }
 .word-dialog strong { font: 700 1.35rem Georgia,serif; }
 .lookup-close { float: right; padding: 0 .4rem; font-size: 1.35rem; }
+.lookup-save { min-height: 2.75rem; margin-top: .75rem; padding: .4rem .8rem; border-radius: .4rem; background: #e4c188; color: #192120; font-weight: 700; }
+.lookup-save[aria-disabled=true] { background: #dce5d8; cursor: default; }
+.lookup-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.lookup-status[data-error=true] { position: static; display: block; width: auto; height: auto; margin-top: .4rem; clip-path: none; }
 .ipa { color: #50665c; margin: .2rem 0; }
 
 .scene-art { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }

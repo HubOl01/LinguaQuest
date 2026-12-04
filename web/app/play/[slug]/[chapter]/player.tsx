@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { WordReader, WordText } from "@/shared/ui/word-text";
 import type { Chapter, StoryPath } from "@/data/chapters";
+import { chapterXP, progression } from "@/data/progression";
 import { saveTraveler, useTraveler } from "@/stores/traveler";
 
 type Scene = { kind: "opening" | "choice" }
@@ -13,7 +14,7 @@ export function Player({ story, slug, number, total, previousPaths }: {
   story: Chapter; slug: string; number: number; total: number; previousPaths: StoryPath[];
 }) {
   const [scene, setScene] = useState<Scene>({ kind: "opening" });
-  const [saved, setSaved] = useState(true);
+  const [reward, setReward] = useState("");
   const [translateChoices, setTranslateChoices] = useState(false);
   const traveler = useTraveler();
   const previousId = traveler.choices[`${slug}/${number - 1}`];
@@ -38,11 +39,24 @@ export function Player({ story, slug, number, total, previousPaths }: {
 
   function finish(path: StoryPath) {
     const id = `${slug}/${number}`;
-    setSaved(saveTraveler(current => ({
-      ...current,
-      completed: [...new Set([...current.completed, id])],
-      choices: { ...current.choices, [id]: path.id },
-    })));
+    let message = "Глава пройдена";
+    const saved = saveTraveler(current => {
+      const completed = [...new Set([...current.completed, id])];
+      if (!current.completed.includes(id)) {
+        const before = progression(current.completed);
+        const after = progression(completed);
+        const rewards = [`+${chapterXP} XP`];
+        if (after.level > before.level) rewards.push(`Уровень ${after.level} · ${after.rank.title}`);
+        for (const achievement of after.achievements) {
+          if (achievement.unlocked && !before.achievements.some(a => a.title === achievement.title && a.unlocked)) {
+            rewards.push(`Достижение «${achievement.title}»`);
+          }
+        }
+        message += " · " + rewards.join(" · ");
+      }
+      return { ...current, completed, choices: { ...current.choices, [id]: path.id } };
+    });
+    setReward(saved ? message : "Глава пройдена. Сохранить результат не удалось.");
     setScene({ kind: "ending", path });
   }
 
@@ -79,7 +93,7 @@ export function Player({ story, slug, number, total, previousPaths }: {
               {translateChoices ? "Вернуться к выбору реплики" : "Перевести слова в репликах"}
             </button>
           </>}
-          {scene.kind === "ending" && <p className="chapter-seal" role="status"><span aria-hidden="true">✦</span>{saved ? "Глава пройдена" : "Глава пройдена. Сохранить результат не удалось."}</p>}
+          {scene.kind === "ending" && <p className="chapter-seal" role="status"><span aria-hidden="true">✦</span>{reward}</p>}
           <footer className="novel-controls">
             {scene.kind !== "opening" && <button onClick={back}>← Назад</button>}
             {scene.kind === "opening" && <>

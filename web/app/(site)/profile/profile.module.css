@@ -24,3 +24,74 @@
 .options label:has(:checked) { border-color: var(--mint); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--mint); }
 .options label:focus-within { outline: 2px solid var(--amber); outline-offset: 2px; }
 .editor p:empty { display: none; }
+
+.campaign {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+.campaignLabel { color: var(--muted); font-size: .9rem; }
+.campaign h2 { font: 500 clamp(1.5rem, 4vw, 2.5rem)/1.15 Georgia, serif; }
+.campaignDetails { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 1rem; }
+.chapterSummary { flex: 1 1 22rem; min-width: 0; max-width: 39rem; }
+.chapterCount { margin-top: .65rem; color: var(--muted); font-size: .9rem; }
+.chapterRoute {
+  display: flex;
+  align-items: center;
+  gap: clamp(3px, .5vw, 7px);
+  height: 1.25rem;
+  margin-top: .2rem;
+}
+.chapterRoute span {
+  position: relative;
+  flex: 1;
+  height: .375rem;
+  border-radius: 1rem;
+  background: var(--line);
+}
+.chapterRoute .cleared {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--mint) 70%, var(--surface)), var(--mint));
+}
+.chapterRoute .current::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: .625rem;
+  height: .625rem;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 2px solid var(--surface);
+  outline: 1px solid var(--amber);
+  background: var(--amber);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--amber) 40%, transparent);
+}
+@media (forced-colors: active) {
+  .chapterRoute span { border: 1px solid CanvasText; }
+  .chapterRoute .cleared, .chapterRoute .current::after { forced-color-adjust: none; background: Highlight; }
+}
+.campaignEndings { border-top: 1px solid var(--line); padding-top: .75rem; }
+.campaignEndings h3 { font-weight: 650; }
+.campaignEndings ul { display: grid; gap: .25rem; margin-top: .35rem; padding-left: 1.25rem; }
+
+.identity { flex-wrap: wrap; }
+.rank { margin-left: auto; width: min(100%, 21rem); padding: .8rem 1rem; border-radius: .85rem; background: #0b201bcf; }
+.rank small { color: #e4ddc8; }
+.xpTrack { height: .35rem; background: #506255; border-radius: 1rem; overflow: hidden; margin: .55rem 0 .3rem; }
+.xpTrack i { display: block; height: 100%; background: linear-gradient(90deg, #b99554, #ffe0a0); }
+.trophies { margin-top: 1.5rem; }
+.trophies h2 { display: flex; gap: .75rem; align-items: baseline; font-weight: 700; font-size: 1.4rem; }
+.trophies small { color: var(--muted); font-size: .8rem; }
+.trophies ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .65rem; margin-top: .75rem; }
+.trophies li { display: flex; align-items: flex-start; gap: .8rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+.trophies h3 { font-weight: 650; }
+.trophies p { font-size: .85rem; color: var(--muted); }
+.medal { flex: none; display: grid; place-items: center; width: 2.6rem; aspect-ratio: 1; border-radius: 50%; border: 3px double var(--line); color: var(--muted); font: 1.6rem Georgia, serif; }
+.trophies [data-unlocked="true"] .medal { background: radial-gradient(at top left, #fff0b4, #d2a953 75%); border-color: #926e32; color: #4d391a; }
+.trophies [data-unlocked="true"] small { color: var(--mint); }
+@media (max-width: 44rem) {
+  .rank { width: 100%; }
+}

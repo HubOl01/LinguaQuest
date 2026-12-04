@@ -10,7 +10,6 @@ export function SiteHeader() {
         <nav aria-label="Основная навигация">
           <Link href="/quests">Квесты</Link>
           <Link href="/dictionary">Словарь</Link>
-          <Link href="/leagues">Лига</Link>
           <Link href="/duel">Дуэль</Link>
         </nav>
         <HeaderActions />

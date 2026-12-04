@@ -1,0 +1,598 @@
+[
+  {
+    "id": "bell",
+    "title": "The Seventh Bell",
+    "art": "elderwood-awakening/chapter-1.webp",
+    "act": "Вступление",
+    "pages": [
+      [
+        "You wake on the roots of an old oak with rain in your sleeves and a dry letter in your pocket. You know your name. You remember setting out for the city. Everything between that moment and this tree is gone. Far below, across a valley full of fog, a bell rings. Six notes climb above the trees. The seventh never comes.",
+        "A light lands on the letter. It belongs to Pix, a firefly with a bent wing. He keeps turning his good side toward the wind. “Please tell me you are here for the lamp,” he says. You tell him you have a letter and very little else. “A letter will do. In this valley people still open letters before they open doors.”"
+      ],
+      [
+        "You hold the paper up to the light. The note is in your own handwriting: “At dawn the road will close. If I forget why I came, find the keeper. Ask who still needs the road.” Under the words is a drawing of a lantern with three holes. Someone has added a second line in smaller letters: “Do not promise a light you cannot keep.”",
+        "Pix explains that the beacon above Moonlake used to answer the city bells. Each answer kept the road visible until the next night. Yesterday the city heard only six notes. This morning a woman walked the same mile three times and came back to her own kitchen every time. Her son is on the other side of the lake.",
+        "At the foot of the oak, rain draws a small river through your tracks. Pix points to a blue mark on the paper. “The keeper left a sign by the old bridge. I can fly ahead, or you can keep me close. Just tell me which you mean.”"
+      ]
+    ],
+    "challenge": {
+      "prompt": "Собери фразу «Подожди меня у моста», чтобы сказать её Пиксу.",
+      "words": ["the", "bridge", "Wait", "at", "me", "for"],
+      "phrase": "Wait for me at the bridge.",
+      "hint": "Wait for me означает «подожди меня», а at the bridge указывает место встречи."
+    },
+    "choices": [
+      {
+        "id": "together",
+        "label": "Stay close. We can go together.",
+        "result": "Pix lands on your shoulder. By keeping his light low, you see blue paint on the roots: the first mark points down the hill.",
+        "echo": "Pix rides on your shoulder; when the fog thickens, you can still hear his wings."
+      },
+      {
+        "id": "ahead",
+        "label": "Fly ahead and look for the mark.",
+        "result": "Pix finds the mark and returns just as water washes away your tracks. There is a second sign on the far side of the bridge.",
+        "echo": "Pix draws the second bridge mark in the air so you will remember it."
+      }
+    ]
+  },
+  {
+    "id": "map",
+    "title": "A Name Under the Map",
+    "art": "elderwood-awakening/chapter-2.webp",
+    "act": "Начало игры",
+    "pages": [
+      [
+        "At the bridge, Fenny the fox is trying to pull a map out of a crack between two stones. You hold the loose end while she works. The paper comes free with the sound of a long breath. All the roads are there, but half of them have no names and one runs straight across the paper into a stain. Fenny presses her nose to the stain. “That was a door yesterday.”",
+        "She shows you how the map used to work. A road took its name from the people who walked it. The bridge belonged to fishers, the market path to bakers and farmers, and the long road to everyone who had ever left home and come back. Now the city lists each path under the name of its owner. The new map is easy to read in the dry rooms of the city hall. In the rain, it forgets people."
+      ],
+      [
+        "The fox finds a word under the fold: “Mira.” That is the keeper of Moonlake. Fenny met her once when the woman was carrying a ladder taller than herself. Mira had stopped to free a bird from a line even though the last boat was about to leave. “She missed the boat,” Fenny says. “The bird did not.”",
+        "A narrow bank leads to the market. There is also a stair under the bridge, marked with a rag tied to a post. Fenny asks which route to put on the new map. A family waits behind you. Their cart is wide enough to take both sides of the stair, and the smallest child has fallen asleep on a sack of flour."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Впиши по-английски «слишком широкая», чтобы предупредить семью.",
+      "sentence": "Your cart is ___ for the stairs.",
+      "accepted": ["too wide", "your cart is too wide for the stairs"],
+      "hint": "Сначала поставь слово «слишком», затем прилагательное «широкая»."
+    },
+    "choices": [
+      {
+        "id": "bank",
+        "label": "Mark the bank. The family can follow us.",
+        "result": "You test the wet bank before you call the family. They leave a line of stones at the turn for the next cart.",
+        "echo": "A flour mark on your sleeve reminds you of the family that reached the market by the bank."
+      },
+      {
+        "id": "stairs",
+        "label": "Take the stairs and ask the market for help.",
+        "result": "You reach the market early. Two workers take boards back to the bank so the cart can cross a gap in the path.",
+        "echo": "The market workers arrive with wet boots and news that the cart has crossed."
+      }
+    ]
+  },
+  {
+    "id": "bend",
+    "title": "A Road for the Next Cart",
+    "art": "oak-market/road.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "A cart stands across the last turn before the market. A sack has slipped under its wheel, and every time someone pulls from the front, the sack goes a little further into the mud. The child who slept through the crossing under the bridge is awake. She is sitting on a fence with the empty end of a rope in her lap.",
+        "Fenny checks the map. The turn is called Farrier's Bend, after a man who used to mend wheels and put shoes on horses. His shop burned down before the child was born. Her family calls it Willow Corner. “Which name will a person use when they look for this turn at night?” Fenny asks. The child gives the rope to her father. “Which person?” she says."
+      ],
+      [
+        "A traveler coming from the city could follow the old sign if it still stood. Someone coming from the village would look for the trees. The fog hides the sign first and then moves between the willows. You can feel the edge of the road with the side of your shoe, but a person on the wrong side of the wheel would not know where it drops.",
+        "The father lifts the cart while you pull the sack free. Flour spills from a small tear and draws a pale road in the mud. Fenny wants to put a marker here before you leave. You can put both names on the sign, or you can draw the tree and the bend for people who know neither name. The child offers the other end of the rope to tie it to the post."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Как предупредить путника, что у поворота нужно держаться правой стороны?",
+      "answers": [
+        "Turn right before you see the bend.",
+        "Keep the bend on your left all the way.",
+        "Keep to the right at the bend."
+      ],
+      "correct": 2,
+      "hint": "At the bend значит «у поворота», а keep to the right — «держитесь правой стороны»."
+    },
+    "choices": [
+      {
+        "id": "words",
+        "label": "Put both names on the same sign.",
+        "result": "The child says each name while you write. Two travelers arrive and disagree about which name they learned first. They agree about where the road goes.",
+        "echo": "A traveler reaches the market by following both names on the sign at the bend."
+      },
+      {
+        "id": "drawing",
+        "label": "Draw the bend and the trees.",
+        "result": "The father sketches the trees. The child adds a line for the safe part of the road and tests the picture on the next traveler.",
+        "echo": "A trader at the market describes the bend using the picture that the child helped to draw."
+      }
+    ]
+  },
+  {
+    "id": "market",
+    "title": "The Book of Small Debts",
+    "art": "oak-market/chapter-1.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "Mabel is serving apple pies at the market. There is a line for food and a second line for news. The first is moving faster. On the table between them sits an open book. A man puts down a coin, takes a loaf and asks Mabel to send it to the house with the red door when the road opens. She writes the house beside his name.",
+        "You ask whether Mira came through. Mabel puts her knife down. Mira had bought six pies, paid for seven, and left the last one here for her brother. She told Mabel to write down more than a name: where he was waiting, whom he was trying to reach, and one thing he could say to prove it was him. Mabel thought it was a game for the children. By evening she had used the same three questions to find five people."
+      ],
+      [
+        "Someone at the back calls for the book to be sent to the city. A clerk would have a seal and could make copies. A woman near the stove pulls her coat tighter. She lives beside a path the city closed last spring and does not want that address on a wall. The two look at each other for an answer. Neither looks at Mabel.",
+        "You offer to take a record to the city. The market can share the names of people who agree, or it can share a count of the missing households by road. In the second case the book will stay here under Mabel's care. She brings you a piece of paper and lets you speak first."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Ты просишь разрешения поделиться именем человека. Как это сказать?",
+      "answers": [
+        "May I change your name?",
+        "May I share your name?",
+        "You must share your name."
+      ],
+      "correct": 1,
+      "hint": "May I — вежливая просьба о разрешении. Share — «поделиться», change — «изменить»."
+    },
+    "choices": [
+      {
+        "id": "names",
+        "label": "Ask who wants to sign a public list.",
+        "result": "Four people sign. Others leave their names in Mabel's book. The clerk will be able to check all four signatures if the city opens its records.",
+        "echo": "You carry four names from the market. Each person chose to put a name beside a road."
+      },
+      {
+        "id": "counts",
+        "label": "Send a count. Keep the names here.",
+        "result": "Mabel counts the houses twice. She marks the roads on your map and promises to show her book in person if each family agrees.",
+        "echo": "You carry a count of the missing houses. Mabel keeps their names beside the stove."
+      }
+    ]
+  },
+  {
+    "id": "inn",
+    "title": "The Last Seat",
+    "art": "griffin-inn/chapter-1.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "By dusk you reach the Griffin Inn. Orion, an old owl in a brown coat, sits beside a window with seven cups in front of him. He fills six and leaves the last empty. One guest puts a hand around a warm cup and asks for a room from which she can hear the lake. “All the rooms hear the lake,” he tells her. “Tonight the rooms want to know when the lake will answer.”",
+        "Orion used to row the evening boat. He gave it up when his eyes began to fail at night. During his last winter he learned to ask each group to name where they were going and where they had come from. At dark he could repeat every answer. A place said by people who knew it sounded different from a name read from a list."
+      ],
+      [
+        "He offers you a seat by the stove and takes a folded note out of his coat. Mira sent it three days ago. “They want a perfect record. I can give them an honest one.” Below that she had drawn a boat and written the time of the last crossing. Orion went down and waited. The boat came back without her, but the dry space under the rear seat held a key to his own back door. She had trusted him to leave that door open.",
+        "Through the window you see a lamp swing over the river. There is one crossing left before dark. Orion can go with you to speak from memory at the city gate, but the inn is full of guests who have never taken this road. A young boatman can bring you across in his place. You have to ask Orion what matters now."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Как попросить Ориона рассказать, что он видел вчера?",
+      "answers": [
+        "Could you see what I tell you tomorrow?",
+        "Could you tell me what you see now?",
+        "Could you tell me what you saw yesterday?"
+      ],
+      "correct": 2,
+      "hint": "What you saw yesterday — «что ты видел вчера». Saw — прошедшая форма see."
+    },
+    "choices": [
+      {
+        "id": "witness",
+        "label": "Come with me. Tell the city what you saw.",
+        "result": "Orion leaves the inn in the care of the cook. He brings Mira's letter and the empty cup, wrapped together in a towel.",
+        "echo": "Orion waits near the city gate with the letter and a cup no one has used."
+      },
+      {
+        "id": "shelter",
+        "label": "Stay here and keep the door open.",
+        "result": "Orion gives you the note and takes another pot from the shelf. He writes the names of four free rooms on a board outside the inn.",
+        "echo": "A boatman brings word that four more people found a bed at the Griffin Inn."
+      }
+    ]
+  },
+  {
+    "id": "boat",
+    "title": "The Third Passenger",
+    "art": "griffin-inn/boat.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "The boatman is called Ben. He asks you to put anything valuable under the middle seat, where the boat moves least. You slide Mira's note under it. A boy with a bag of salt sits at the front. Ben counts you both and leaves the third place open. He says somebody is coming, although the path behind the inn is dark.",
+        "A woman arrives with a crate against her chest. She asks whether her daughter can go in her place. Ben asks how old the girl is, how long she has been waiting, and whether someone will meet her in the city. The woman has an answer to the first two questions. She takes a long time over the third. The man who was to meet her has sent no word since the gates shut."
+      ],
+      [
+        "The daughter comes out of the doorway and takes one side of the crate so her mother can put it down. It is full of little trees with cloth over their roots. They were meant for a school garden. The girl will take them back inside herself. She wants her mother to cross and find out whether there is still a school to take them to.",
+        "Ben asks everyone to speak before he pushes away. You suggest taking the mother straight to the city gate, where the lights are still on. She could also leave a message for her contact at the public landing, but only if you reach it before the watch changes. The boy puts his salt beside your letter and asks how long the trip to the landing would take."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Собери вопрос Бену о том, сколько времени займёт дорога до общественной пристани.",
+      "words": ["to get to", "it take", "the public landing?", "How long", "will"],
+      "phrase": "How long will it take to get to the public landing?",
+      "hint": "How long will it take to get to… — «сколько времени займёт дорога до…»."
+    },
+    "listening": {
+      "prompt": "Послушай Бена. Сколько минут займёт дорога до пристани?",
+      "transcript": "It takes ten minutes to get to the public landing. The watch changes in fifteen minutes, so there’s still time to leave a message.",
+      "answers": ["Five minutes.", "Ten minutes.", "Fifteen minutes."],
+      "correct": 1,
+      "hint": "Первая фраза — о времени в пути. Во второй Бен говорит, когда сменится дозор."
+    },
+    "choices": [
+      {
+        "id": "gate",
+        "label": "Go straight to the gate. We can wait there together.",
+        "result": "Ben takes the narrow passage before the fog closes in. At the gate the mother finds a desk where she can leave her contact's name.",
+        "echo": "The woman from the boat is leaving a message at a desk beside the smaller gate."
+      },
+      {
+        "id": "landing",
+        "label": "Stop at the public landing and leave a message first.",
+        "result": "Ben ties the boat while the mother writes. The watch pins her message to the board just before the new crew arrives. From the public landing you all follow the lamps to the same gate.",
+        "echo": "The boy from the boat has salt on his sleeves after helping at the public landing."
+      }
+    ]
+  },
+  {
+    "id": "gates",
+    "title": "The City Has Two Gates",
+    "art": "city-beyond-mist/chapter-1.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "The river brings you to two gates. One admits goods by day. The other admits travelers at any hour if the guard can match their names to an entry. Tonight both are shut. Behind the smaller gate a guard in a blue coat is trying to read by a candle. She turns the page close to the flame and burns the edge.",
+        "You ask what the book says about the far shore. “No one lives there,” she reads. You show her the letter, but she can only accept an address that appears in the book. A boy beside you opens his bag and takes out a wooden spoon. His grandmother sent him to the city for salt. He knows her house by the apple tree and the noise the front door makes when it rains. The guard asks him for a street and a number."
+      ],
+      [
+        "Then Pix flies through the gate and lands on the burn in the page. A strip of paper comes loose. Under the new list is an old one with the boy's house on it. The guard reads the name out once, quietly. The boy corrects the sound of the last word. On the far wall, a thin green line appears and disappears.",
+        "The guard calls herself Ina. Since she came to the city, she has sent two letters home and received neither answer. She can let you into the city record room on her own word, or you can ask for a hearing in the morning. If you ask for a hearing now, the head clerk will have to write down the old address before sending you on. People at both gates are listening."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Как объяснить, что хочешь увидеть прежний список адресов?",
+      "answers": [
+        "I would like to see the old list of addresses.",
+        "I would like to make a new address.",
+        "I would like to leave the old list here."
+      ],
+      "correct": 0,
+      "hint": "I would like to see — «я хотел бы посмотреть». List of addresses — «список адресов»."
+    },
+    "choices": [
+      {
+        "id": "door",
+        "label": "Show me the record room. We can look together.",
+        "result": "Ina opens the smaller gate. The boy comes with you and corrects three more mistakes in the old list.",
+        "echo": "Ina sends a copy of the entries you checked together to the city office."
+      },
+      {
+        "id": "hearing",
+        "label": "Ask the clerk to record the old address first.",
+        "result": "The clerk tries to close the book, but the people at both gates repeat the address. He writes it down where anyone in line can see.",
+        "echo": "Copies of the old address are already making their way down the line at the gate."
+      }
+    ]
+  },
+  {
+    "id": "ledger",
+    "title": "The Lines in the Ledger",
+    "art": "city-beyond-mist/chapter-2.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "The record room has one table, two windows and a shelf for each year the city has kept a map. The street lamps shine through the glass. You follow their light over the table and find two sets of lines under a sheet dated last winter. One set shows the roads that people took. The other shows only roads that had a registered keeper. On the new sheet, someone has joined the lines under a single heading: “Roads in use.”",
+        "Mira's signature is on the last sheet. On the back she wrote a note that the public copy did not include: “Some roads have no keeper because people keep them together. These roads must stay on the map.” Below the note is a list of changes. For each cut in the map, the bell tower received one new rule. On a dry day, the changes looked like work done well."
+      ],
+      [
+        "A clerk sits down opposite you. His brother works across the lake. He knew some books had been made smaller, but he thought the rest of the information was safe in the tower. “I signed my name where they showed me,” he says. He asks whether you plan to tell the city that he signed. You can hear six bells through the windows. This time there is enough of a pause to imagine the missing note.",
+        "You can take either a copy or the signed sheet. A copy can reach the tower quickly. With the original, you would have to leave a receipt and ask two people at the gate to sign it. The clerk offers his pen before you ask. His hand shakes, so you move the candle out of the way."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Как попросить копию документа, чтобы сверить её с оригиналом?",
+      "answers": [
+        "Could you sign the original for me?",
+        "Could I have a copy to compare with the original?",
+        "Could I replace the original with a new copy?"
+      ],
+      "correct": 1,
+      "hint": "Compare with — «сравнить с». Replace означает «заменить»."
+    },
+    "choices": [
+      {
+        "id": "copy",
+        "label": "Make a copy. Mark where you found it.",
+        "result": "You carry a copy marked with the shelf and the date. The clerk keeps the original open for anyone who comes to check your work.",
+        "echo": "The copy is dry inside your coat; the clerk has left the signed sheet on the table."
+      },
+      {
+        "id": "original",
+        "label": "Leave a receipt and let me take the original.",
+        "result": "Two people sign the receipt. Before you leave, the clerk adds his own note in a space below Mira's, explaining when the rules changed.",
+        "echo": "The original carries Mira's note and the clerk's account of what changed."
+      }
+    ]
+  },
+  {
+    "id": "address",
+    "title": "The Door That Stuck",
+    "art": "city-beyond-mist/family.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "The boy sits on the floor of the record room with his spoon across his knees. He has never seen anyone write his grandmother's address. On the new copy the house is listed as empty. On the old one two families live there. The clerk has to turn the book sideways to fit the line under the candle.",
+        "The boy tells you about the door. It gets stuck where the wood has taken in water. You have to put a shoulder into it, and that is how his grandmother knows whether somebody is coming in or just passing. The clerk asks whether this is useful for the record. The boy puts his hands on the table and says it would be useful to anyone who had to bring her milk."
+      ],
+      [
+        "A runner from the tower interrupts. The bells are due for a test, and the machine has already sent out the wrong warning twice. Ina takes the runner back to the window and asks him to report the street as he found it. He says that someone has set five lamps on empty steps. Each lamp came from a house on the far shore. The people who brought them are waiting to be told whether they have a way home.",
+        "You ask the clerk to send a line to the people at the lamps before you go. He can read out the old address now, or he can let the boy record the sound of the name on the tower line himself. The boy tries the first sound under his breath. He is afraid of getting it wrong in front of everyone."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Как поправить запись и сказать, что в доме всё ещё кто-то живёт?",
+      "answers": [
+        "Someone still lives in that house.",
+        "No one lives in that house anymore.",
+        "Someone used to live in that house."
+      ],
+      "correct": 0,
+      "hint": "Still lives указывает, что человек до сих пор там живёт. Used to live относится к прошлому."
+    },
+    "choices": [
+      {
+        "id": "clerk",
+        "label": "Ask the clerk to read the old address aloud.",
+        "result": "The clerk repeats the name until the boy says he has it. A runner carries the words to the waiting families.",
+        "echo": "At the tower someone has pinned the address beside the machine, in the clerk's careful hand."
+      },
+      {
+        "id": "boy",
+        "label": "Let him say the name himself. We can wait.",
+        "result": "He needs two tries. On the second, someone on the line calls him by his name and tells him that his grandmother is at the lake.",
+        "echo": "The boy has brought his spoon to the tower so he can take it back to his grandmother."
+      }
+    ]
+  },
+  {
+    "id": "machine",
+    "title": "The Bell That Could Not Answer",
+    "art": "inventors-tower/chapter-1.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "Tikker the raccoon is on his back beneath the bell machine. There are small pieces of brass in his pockets and a pencil behind each ear. He asks you for a light without looking up. When Pix lowers himself into the gears, a set of raised letters can be seen on the side of a wheel. Six of them are bright with wear. The seventh has been held back by a pin.",
+        "You tell Tikker what you saw in the ledger. He comes out slowly and rests both hands on the floor. “They told me the new rules would stop false signals,” he says. “If someone said a road was open before the bridge was safe, the city could send people into the water.” He made the machine check the word of a keeper before the last bell. He found out too late that nobody had told it what to do when a road had several keepers."
+      ],
+      [
+        "Mira came to the tower with a floor plan of the beacon. She wanted a test using the voices of the far shore. Tikker told her he could help the next morning. By that morning someone had moved the boat, and she had gone out in a small fishing boat with one oar that did not match the other.",
+        "Tikker cannot reach the lake without leaving the machine alone. You can have him explain the repair now or ask him to make a model that can go with you. The model will take longer to build, but anyone at the lake could see how it works. Beyond the window the fog touches the top of the city wall."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Как вежливо попросить объяснить, почему седьмой колокол не звонит?",
+      "answers": [
+        "Could you explain when the seventh bell last rang?",
+        "Could you ring the seventh bell now?",
+        "Could you explain why the seventh bell does not ring?"
+      ],
+      "correct": 2,
+      "hint": "Why спрашивает о причине. When спрашивает о времени."
+    },
+    "choices": [
+      {
+        "id": "lesson",
+        "label": "Show me the repair now. I will write it down.",
+        "result": "Tikker leads you through it using a pencil and a cup. You write the steps in plain words and ask him to check your notes.",
+        "echo": "You have Tikker's instructions, written in words you can read by a poor light."
+      },
+      {
+        "id": "model",
+        "label": "Build a model. Others should see how it works.",
+        "result": "Tikker puts the pin and two loose gears in a wooden frame. He hands it to you and watches you make the seventh wheel turn.",
+        "echo": "Tikker's wooden model makes a soft click in your bag whenever you take a step."
+      }
+    ]
+  },
+  {
+    "id": "signals",
+    "title": "A Test for Two Shores",
+    "art": "inventors-tower/chapter-2.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "Tikker ties a white cloth to a pole at the tower window. The cloth goes out over the city and a lamp answers from the inn on the other side of the river. He asks if that is enough to open the road. It is enough to know that somebody is watching. It says nothing about who can cross, or whether the place where they land is still there.",
+        "You try again. One short light means “we are here.” A long light means “we can hear you.” Three short lights ask for a name. Orion taught the boat crews these signals long ago, when it was not safe to shout across the water. Three lights come back from the inn and then the yellow square of a window goes dark. A moment later the old boatman puts a lamp on the landing. The last light now shows exactly where he is."
+      ],
+      [
+        "Mira wrote down a test for the beacon. A name from the far shore must be answered by someone here who knows the place. Both sides must report that their landing is safe. Then the keeper can allow one crossing. As long as they hear from both shores, they can allow another. Tikker reads the test twice. “I can make the bell ask that question,” he says. “We will still need real people to answer it.”",
+        "The tower has two spare lamps. The large one can flash across the whole lake but needs fuel and someone to watch it. The small lamps can go to two different landings. They are hard to see in thick fog. Tikker asks which you will take and brings you the test sheet."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Как уточнить, что обе стороны должны ответить до отправления лодки?",
+      "answers": [
+        "Both shores must answer before the boat leaves.",
+        "One shore must answer after the boat leaves.",
+        "Both boats must leave before the shore answers."
+      ],
+      "correct": 0,
+      "hint": "Both shores — «оба берега». Before the boat leaves — «до того, как лодка отправится»."
+    },
+    "choices": [
+      {
+        "id": "large",
+        "label": "Take the large lamp. We can read it across the lake.",
+        "result": "Tikker adds fuel and shows you a mark on the glass. You ask the boatman to watch the lamp while you speak to the other shore.",
+        "echo": "The boatman sets the large lamp on a stone where both landings can see it."
+      },
+      {
+        "id": "pair",
+        "label": "Take two small lamps. Give one to each landing.",
+        "result": "You wrap the lamps in an old coat. A boat from the inn carries one across while the water is still calm.",
+        "echo": "Two small lights stand low over the water, one at each landing."
+      }
+    ]
+  },
+  {
+    "id": "shadow",
+    "title": "The Voice on the Water",
+    "art": "moonlake-duel/listen.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "At Moonlake your shadow goes ahead of you. It reaches the water before your feet and stops on a stone you could not have seen through the fog. Pix refuses to follow it. Fenny tells you that the lake sometimes gives back words it has heard, and sometimes gives back the person who said them. You remember almost nothing about your first trip to the city. The shadow seems to know that.",
+        "“I have been here before,” it says, in your voice. It points to the letter in your coat. On your first visit, you had been asked to carry a warning from the city to the far shore. It said that the road was no longer open. The people there had asked you to carry their answers back. You had promised to return before dawn, but the road turned under your feet and set you down under the oak."
+      ],
+      [
+        "You ask why the letter only tells part of the story. “You wrote it for the first person who would wake,” the shadow answers. “There was room for three lines before the boat went over.” You think of the kitchen window, the empty cup and the door that makes a noise in the rain. There was another question missing from the letter: who would keep the road open tomorrow, when you could no longer stand beside it?",
+        "Across the water a woman is working a lamp by hand. The shadow knows the place where her voice will carry. A second path leads down three wet steps to an old speaking pipe. One of you can walk there. You have to decide which voice she should hear first."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Скажи, что уже обещал вернуться, и объясни это без нового обещания.",
+      "answers": [
+        "I promised that I would never come back.",
+        "I promised that I would come back.",
+        "I will promise to come back next week."
+      ],
+      "correct": 1,
+      "hint": "Promised that I would come back передаёт обещание, данное раньше: «Я пообещал, что вернусь»."
+    },
+    "choices": [
+      {
+        "id": "own-voice",
+        "label": "Let her hear me. I made the promise.",
+        "result": "You step onto the stone. The first words come out badly. Then you say, clearly, that you came back to listen. The woman lowers the lamp so she can see your face.",
+        "echo": "Mira remembers your voice from the first crossing and waits for you to finish speaking."
+      },
+      {
+        "id": "shared-voice",
+        "label": "Show me the pipe. We will call together.",
+        "result": "You take the steps slowly. Your voice and the shadow's voice arrive at the far shore a breath apart. The woman answers both with the same name: hers.",
+        "echo": "Mira tells the others that she heard two voices and only one promise."
+      }
+    ]
+  },
+  {
+    "id": "keeper",
+    "title": "What Mira Kept",
+    "art": "moonlake-duel.webp",
+    "act": "Путь к маяку",
+    "pages": [
+      [
+        "Mira is the woman with the lamp. The keeper's coat is too long for her and she has rolled the sleeves above her wrists. She laughs when she sees you looking. “My brother made it for himself,” she says. “He thinks heavy clothes are a plan for bad weather.” The lamp goes out. She brings it back with a match kept dry inside a little tin.",
+        "There are seven people on the far shore beside her. One wants to go to the city now. Another wants the road to stay closed until someone checks the old bridge. A third has come down only to hear whether Mabel is safe. Mira has made them one promise: no one will have to call their house empty just to get a place on the boat."
+      ],
+      [
+        "She asks to see what the city sent. You show her the ledger and talk through Tikker's test. Mira listens even when the signal takes a long time to come back. When you get to the seventh bell, she asks whether the rule can belong to both shores. Before the new machine, people had to trust a keeper they might never meet. After it, they had to trust a book they might never see. She would like them to see their own words change the road.",
+        "The old signal room has a phone line that sometimes works. You could ask the city to bring everyone together at the tower before you act. You could also make a local group with the people already at the lake and invite the city to listen. Mira puts the tin of matches between you and asks what you want the next morning to look like."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Как сказать, что жителям обоих берегов нужно дать возможность высказаться?",
+      "answers": [
+        "People on this shore should speak for everyone.",
+        "People on both shores should wait in silence.",
+        "People on both shores should have a chance to speak."
+      ],
+      "correct": 2,
+      "hint": "Have a chance to speak — «получить возможность высказаться». On both shores — «на обоих берегах»."
+    },
+    "choices": [
+      {
+        "id": "city",
+        "label": "Call the tower. Let the city hear both shores.",
+        "result": "A clerk answers and agrees to read each report back before putting it into the book. Mira gives him the names of two people who can speak for their own landing.",
+        "echo": "The tower sends back the names of both landing crews, just as Mira gave them."
+      },
+      {
+        "id": "local",
+        "label": "Start with the people who are here. Invite the city to listen.",
+        "result": "Mira calls the two crews together. They read the test to each other while the clerk listens on the line.",
+        "echo": "Both crews now know the test by heart, and a clerk in the city has written it down."
+      }
+    ]
+  },
+  {
+    "id": "trial",
+    "title": "The Empty Boat",
+    "art": "moonlake-duel/chapter-1.webp",
+    "act": "Финал",
+    "pages": [
+      [
+        "Before anyone steps into the boat, Mira decides to send it across empty. She ties a line to the front and has the crew walk with it down the shore. In the middle of the lake, the bow turns toward the old landing. It would take a person into deep water before the crew could pull it back.",
+        "You listen to the woman at the city landing call for more line. The words are clear until she says “left.” Her left is the other crew's right. Both groups pull at once, the boat stops, and the water climbs over the bottom board. When they let the line run, the current takes the bow back to the stones."
+      ],
+      [
+        "Mira asks everyone to use places they can see: toward the inn, away from the lamps, past the tall post. On the second try the boat reaches the far bank. One member of the crew steps forward to hold it. His boot goes through a board you had thought was sound. He pulls out his foot and laughs because he is standing in water only up to the ankle. There are people waiting for news who will hear only the laugh.",
+        "The loose board needs a marker before the first crossing. There is a piece of white cloth and a spare hand lamp. If you tie the cloth to the post, it will be easy to see once the sun is up. If you put a lamp at the new landing, people can see it now, but someone will have to tell each crew what the new light means."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Как дать указание держаться подальше от старой пристани?",
+      "answers": [
+        "Stay at the old landing until dawn.",
+        "Take the boat to the old landing.",
+        "Stay away from the old landing."
+      ],
+      "correct": 2,
+      "hint": "Stay away from — «держаться подальше от». Stay at — «оставаться на месте»."
+    },
+    "choices": [
+      {
+        "id": "cloth",
+        "label": "Tie the cloth to the post and tell both crews why.",
+        "result": "The crews repeat your warning. When the boat comes back, its line passes well clear of the white cloth.",
+        "echo": "A white cloth marks the broken board. Both crews know to keep well clear of it."
+      },
+      {
+        "id": "lamp",
+        "label": "Light the new landing and ask the crews to repeat the signal.",
+        "result": "Each crew repeats the meaning of the new light before moving the empty boat again. This time it arrives at the right boards.",
+        "echo": "A lamp shows the new landing. Each crew knows the same words for the place."
+      }
+    ]
+  },
+  {
+    "id": "dawn",
+    "title": "Before First Light",
+    "art": "moonlake-duel/duel.webp",
+    "act": "Финал",
+    "pages": [
+      [
+        "The water grows pale. Fenny turns the map around and finds a blank half inch where the old road should meet the city wall. It is enough to stop a traveler. It is also enough room for names from both shores. You draw two short marks at the ends. A stranger might read them as marks on paper. The crews know them as the places where they stand.",
+        "You ask for a name from each side. The boy at the city landing calls out the name of his grandmother's house. From the far shore a woman gives the name that people used before the city changed the list. The boy repeats it. He gets the last sound right this time. The lamp at his feet turns in the wind and shines green for a moment. Nobody speaks until it has turned back."
+      ],
+      [
+        "Mira walks the landing and calls out that it is safe for one boat. The city crew finds a loose board and puts it aside before they answer. A gull cries where there had only been fog. On the other end of the line Tikker has lifted the brake. When the signal comes, the machine will ask its seventh question instead of reading the old rule.",
+        "There is one thing left to decide. You can offer the city a shared signal for the whole road. Mira will need people the city can reach tomorrow, and a way to show its clerk how the answer works. Or you can open a single crossing at dawn under the eyes of the crews. Either way, the people going first need to hear the limits in plain words before they move."
+      ]
+    ],
+    "challenge": {
+      "prompt": "Разреши отправить одну лодку сейчас при условии, что оба берега это подтвердят.",
+      "answers": [
+        "One boat may leave now if both shores agree.",
+        "All boats may leave whether or not the shores agree.",
+        "One boat left before either shore agreed."
+      ],
+      "correct": 0,
+      "hint": "If both shores agree — «если оба берега согласны». One boat may leave now даёт разрешение одной лодке."
+    },
+    "choices": [
+      {
+        "id": "shared",
+        "label": "Ask both shores to keep the seventh light.",
+        "result": "Mira names the duties aloud. The city clerk reads them back while two lamps burn on the shore. Now you wait for the road to answer.",
+        "echo": ""
+      },
+      {
+        "id": "crossing",
+        "label": "Open one crossing and leave the larger road to the crews.",
+        "result": "The first boat pushes away from the stones. Mira tells the next group who will check the landing with them when it returns.",
+        "echo": ""
+      }
+    ]
+  }
+]
