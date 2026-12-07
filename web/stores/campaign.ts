@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { campaignEnding, readCampaign, type CampaignState } from "@/data/campaign";
+import { campaignEnding, clearedCampaignChapters, readCampaign, type CampaignState } from "@/data/campaign";
 
 const key = "lq:campaign:v1";
 const event = "campaign-change";
@@ -37,10 +37,12 @@ export function saveCampaign(state: CampaignState) {
     const previous = readCampaign(localStorage.getItem(key));
     const endings = new Set([...(previous?.endings ?? []), ...state.endings]);
     if (state.step === "epilogue") endings.add(campaignEnding(state.choices).id);
-    localStorage.setItem(key, JSON.stringify({ ...state, endings: [...endings], version: 1 }));
+    const before = previous?.completedChapters ?? 0;
+    const after = Math.max(before, clearedCampaignChapters(state));
+    localStorage.setItem(key, JSON.stringify({ ...state, endings: [...endings], completedChapters: after, version: 1 }));
     window.dispatchEvent(new Event(event));
-    return true;
+    return { before, after };
   } catch {
-    return false;
+    return null;
   }
 }

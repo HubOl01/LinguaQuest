@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { campaign, campaignEndings, campaignTitle } from "@/data/campaign";
-import { useCampaign } from "@/stores/campaign";
+import { campaign, campaignEndings, campaignTitle, clearedCampaignChapters, type CampaignState } from "@/data/campaign";
+import { chapterXP } from "@/data/progression";
 import styles from "./profile.module.css";
 
-export function CampaignProgress() {
-  const saved = useCampaign();
+export function CampaignProgress({ saved }: { saved: CampaignState | null | undefined }) {
   const chapter = saved ? campaign[saved.chapter] : null;
   const finished = saved?.step === "epilogue";
-  const cleared = saved ? saved.chapter + (saved.step === "result" || finished ? 1 : 0) : 0;
+  const cleared = saved ? clearedCampaignChapters(saved) : 0;
+  const completed = saved?.completedChapters ?? 0;
   const unlocked = campaignEndings.filter(ending => saved?.endings.includes(ending.id));
 
   return (
@@ -33,6 +33,10 @@ export function CampaignProgress() {
                   className={index < cleared ? styles.cleared : saved?.chapter === index ? styles.current : undefined} />
               ))}
             </div>
+            {completed > 0 && <p className={styles.chapterCount}>
+              {completed > cleared && `Лучшее прохождение · ${completed} из ${campaign.length} · `}
+              Опыт за кампанию · {completed * chapterXP} XP
+            </p>}
           </div>
           <Link className="button button-amber" href={saved ? "/play/campaign" : "/campaign"}>
             {finished ? "Открыть эпилог" : saved ? "Продолжить" : "Начать кампанию"}

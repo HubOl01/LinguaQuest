@@ -22,9 +22,14 @@ export type CampaignState = {
   step: "opening" | "story" | "challenge" | "listening" | "choice" | "result" | "epilogue";
   choices: Record<string, string>;
   endings: CampaignEndingId[];
+  completedChapters: number;
 };
 
-export const campaignStart: CampaignState = { chapter: 0, step: "opening", choices: {}, endings: [] };
+export const campaignStart: CampaignState = { chapter: 0, step: "opening", choices: {}, endings: [], completedChapters: 0 };
+
+export function clearedCampaignChapters({ chapter, step }: Pick<CampaignState, "chapter" | "step">) {
+  return chapter + (step === "result" || step === "epilogue" ? 1 : 0);
+}
 
 export function readCampaign(raw: string | null): CampaignState | null {
   try {
@@ -36,7 +41,7 @@ export function readCampaign(raw: string | null): CampaignState | null {
     if (data.step === "listening" && !chapter.listening) return null;
     if (data.step === "epilogue" && data.chapter !== campaign.length - 1) return null;
 
-    const through = data.step === "result" || data.step === "epilogue" ? data.chapter + 1 : data.chapter;
+    const through = clearedCampaignChapters(data);
     const choices: Record<string, string> = {};
     for (const scene of campaign.slice(0, through)) {
       const choice = scene.choices.find(item => item.id === data.choices[scene.id]);
@@ -46,7 +51,11 @@ export function readCampaign(raw: string | null): CampaignState | null {
     const storedEndings: unknown[] = Array.isArray(data.endings) ? data.endings : [];
     if (data.step === "epilogue") storedEndings.push(campaignEnding(choices).id);
     const endings = campaignEndings.filter(ending => storedEndings.includes(ending.id)).map(ending => ending.id);
-    return { chapter: data.chapter, step: data.step, choices, endings };
+    const recorded = Number.isInteger(data.completedChapters) && data.completedChapters <= campaign.length
+      ? data.completedChapters : 0;
+    // Older saves kept only the current run and the endings earned on previous runs.
+    const completedChapters = endings.length ? campaign.length : Math.max(through, recorded);
+    return { chapter: data.chapter, step: data.step, choices, endings, completedChapters };
   } catch {
     return null;
   }

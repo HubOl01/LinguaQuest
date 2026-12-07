@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { WordReader, WordText } from "@/shared/ui/word-text";
 import type { Chapter, StoryPath } from "@/data/chapters";
-import { chapterXP, progression } from "@/data/progression";
+import { chapterReward, progression } from "@/data/progression";
+import { useCampaign } from "@/stores/campaign";
 import { saveTraveler, useTraveler } from "@/stores/traveler";
 
 type Scene = { kind: "opening" | "choice" }
@@ -17,6 +18,7 @@ export function Player({ story, slug, number, total, previousPaths }: {
   const [reward, setReward] = useState("");
   const [translateChoices, setTranslateChoices] = useState(false);
   const traveler = useTraveler();
+  const campaignChapters = useCampaign()?.completedChapters ?? 0;
   const previousId = traveler.choices[`${slug}/${number - 1}`];
   const continuation = previousPaths.find(path => path.id === previousId)?.continuation;
   const sceneRoot = `/scenes/${slug}`;
@@ -39,21 +41,10 @@ export function Player({ story, slug, number, total, previousPaths }: {
 
   function finish(path: StoryPath) {
     const id = `${slug}/${number}`;
-    let message = "Глава пройдена";
+    let message = "";
     const saved = saveTraveler(current => {
       const completed = [...new Set([...current.completed, id])];
-      if (!current.completed.includes(id)) {
-        const before = progression(current.completed);
-        const after = progression(completed);
-        const rewards = [`+${chapterXP} XP`];
-        if (after.level > before.level) rewards.push(`Уровень ${after.level} · ${after.rank.title}`);
-        for (const achievement of after.achievements) {
-          if (achievement.unlocked && !before.achievements.some(a => a.title === achievement.title && a.unlocked)) {
-            rewards.push(`Достижение «${achievement.title}»`);
-          }
-        }
-        message += " · " + rewards.join(" · ");
-      }
+      message = chapterReward(progression(current.completed, campaignChapters), progression(completed, campaignChapters));
       return { ...current, completed, choices: { ...current.choices, [id]: path.id } };
     });
     setReward(saved ? message : "Глава пройдена. Сохранить результат не удалось.");

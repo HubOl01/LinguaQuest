@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { campaign, campaignEnding, campaignStart, campaignTitle, type CampaignState } from "@/data/campaign";
+import { chapterReward, progression } from "@/data/progression";
 import { WordReader, WordText } from "@/shared/ui/word-text";
 import { saveCampaign, useCampaign } from "@/stores/campaign";
+import { useTraveler } from "@/stores/traveler";
 import { LanguageCheck, ListenAndAnswer } from "./challenge";
 
 const scenePhase = {
@@ -27,7 +29,9 @@ function Passage({ paragraphs }: { paragraphs: string[] }) {
 export function CampaignPlayer() {
   const router = useRouter();
   const saved = useCampaign();
+  const { completed } = useTraveler();
   const [unsaved, setUnsaved] = useState<CampaignState | null>(null);
+  const [reward, setReward] = useState("");
   const sceneHeading = useRef<HTMLHeadingElement>(null);
   const current = unsaved ?? saved ?? campaignStart;
   const { chapter: index, step, choices } = current;
@@ -40,7 +44,12 @@ export function CampaignPlayer() {
   function commit(next: CampaignState) {
     const stored = saveCampaign(next);
     setUnsaved(stored ? null : next);
-    return stored;
+    if (stored && next.step === "result") {
+      setReward(chapterReward(progression(completed, stored.before), progression(completed, stored.after)));
+    } else {
+      setReward("");
+    }
+    return !!stored;
   }
 
   function go(next: CampaignState) {
@@ -108,6 +117,9 @@ export function CampaignPlayer() {
               {step === "result" && result && <Passage paragraphs={[result.result]} />}
               {ending && <Passage paragraphs={ending.paragraphs} />}
             </div>
+            {step === "result" && !unsaved && <p className="chapter-seal" role="status">
+              <span aria-hidden="true">✦</span>{reward || "Глава пройдена"}
+            </p>}
             <footer className="novel-controls">
               {step === "opening" && <button className="next" onClick={() => advance("story")}>Читать дальше →</button>}
               {step === "story" && (
@@ -119,6 +131,7 @@ export function CampaignPlayer() {
               {step === "challenge" && <button onClick={() => advance("story")}>← К тексту</button>}
               {step === "listening" && <button onClick={() => advance("challenge")}>← К вопросу</button>}
               {(step === "result" || ending) && !unsaved && <Link href="/dictionary">Повторить слова</Link>}
+              {step === "result" && !unsaved && <Link href="/profile">Профиль</Link>}
               {step === "result" && (index + 1 < campaign.length
                 ? <button className="next" onClick={() => go({ ...current, chapter: index + 1, step: "opening" })}>Следующая глава →</button>
                 : <button className="next" onClick={() => advance("epilogue")}>Читать эпилог →</button>)}

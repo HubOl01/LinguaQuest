@@ -6,12 +6,14 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { chapterXP, progression } from "@/data/progression";
 import { quests } from "@/data/quests";
+import { useCampaign } from "@/stores/campaign";
 import { avatars, saveTraveler, useTraveler } from "@/stores/traveler";
 import { CampaignProgress } from "./campaign-progress";
 
 export function Character() {
   const traveler = useTraveler();
-  const { xp, level, rank, next, achievements } = progression(traveler.completed);
+  const campaign = useCampaign();
+  const { xp, level, rank, next, achievements } = progression(traveler.completed, campaign?.completedChapters ?? 0);
   const [status, setStatus] = useState("");
   const [editing, setEditing] = useState(false);
   const editButton = useRef<HTMLButtonElement>(null);
@@ -76,7 +78,7 @@ export function Character() {
         <div><h3>{a.title}</h3><p>{a.goal}</p><small>{a.unlocked ? "✓ Получено" : `${a.value} из ${a.target}`}</small></div>
       </li>)}</ul>
     </section>
-    <CampaignProgress />
+    <CampaignProgress saved={campaign} />
     <h2 className="trail-title">Мои квесты</h2>
     <ul className="quest-grid">{quests.map(quest => {
       const ids = Array.from({length: quest.chapters}, (_, i) => i + 1);
